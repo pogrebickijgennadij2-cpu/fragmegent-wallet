@@ -23,7 +23,7 @@
           <span class="avatar" id="sidebar-avatar">Г</span>
           <span class="profile-link-copy">
             <strong id="sidebar-name">Гость</strong>
-            <small id="sidebar-id">Демо-аккаунт</small>
+            <small id="sidebar-id">Тестовый аккаунт</small>
           </span>
           <span class="profile-chevron" aria-hidden="true">›</span>
         </button>
@@ -57,7 +57,7 @@
           </button>
           <div class="breadcrumb">Кошелёк <span>/</span> <strong id="current-section">Главная</strong></div>
           <div class="topbar-right">
-            <span class="demo-badge"><span></span> ДЕМО</span>
+            <span class="demo-badge"><span></span> SANDBOX</span>
             <span class="topbar-avatar" id="topbar-avatar">Г</span>
           </div>
         </header>
@@ -76,11 +76,11 @@
             <div class="overview-grid">
               <article class="balance-card">
                 <div class="balance-card-top">
-                  <span class="balance-label">Общий баланс</span>
-                  <span class="balance-currency"><span class="currency-dot">₮</span> USDT</span>
+                  <span class="balance-label">Тестовый баланс</span>
+                  <span class="balance-currency"><span class="currency-dot">₮</span> TEST-USDT</span>
                 </div>
-                <p class="balance-amount" id="balance">0.00 <span>USDT</span></p>
-                <p class="balance-note"><span class="balance-indicator"></span> Данные хранятся только в этом браузере</p>
+                <p class="balance-amount" id="balance">— <span>TEST-USDT</span></p>
+                <p class="balance-note"><span class="balance-indicator"></span> Тестовые единицы, не имеющие денежной стоимости</p>
                 <div class="balance-decoration decoration-one"></div>
                 <div class="balance-decoration decoration-two"></div>
               </article>
@@ -108,7 +108,7 @@
               <button class="action-button action-secondary" type="button" data-action="transfer">
                 <span>↗</span> Перевести
               </button>
-              <span class="actions-hint">Операции доступны в демо-режиме только как интерфейс</span>
+              <span class="actions-hint" id="api-status">Подключение к локальному sandbox API…</span>
             </div>
 
             <section class="section-block">
@@ -119,18 +119,19 @@
                 </div>
                 <button class="text-button" type="button" data-page="history">Вся история <span>→</span></button>
               </div>
-              <div class="empty-card">
+              <div class="empty-card" id="home-empty">
                 <span class="empty-icon">↕</span>
                 <div>
                   <strong>Пока нет операций</strong>
-                  <p>Когда появятся транзакции, они будут отображаться здесь.</p>
+                  <p>Тестовые операции появятся здесь после пополнения или перевода.</p>
                 </div>
               </div>
+              <div class="transaction-list" id="home-transactions"></div>
             </section>
 
             <div class="security-note">
               <span class="security-icon">i</span>
-              <p><strong>Важно:</strong> это демонстрационный интерфейс. Он не подключён к платёжной системе и не хранит реальные средства.</p>
+              <p><strong>Sandbox:</strong> API выполняет только тестовые операции в памяти. Реальные платежи, криптовалюта и KYC не подключены.</p>
             </div>
           </section>
 
@@ -138,15 +139,16 @@
             <div class="page-heading">
               <p class="eyebrow">АКТИВНОСТЬ</p>
               <h1>История операций</h1>
-              <p class="subheading">Здесь будут отображаться ваши транзакции.</p>
+              <p class="subheading">Журнал операций тестового аккаунта.</p>
             </div>
-            <div class="empty-card large-empty">
+            <div class="empty-card large-empty" id="history-empty">
               <span class="empty-icon">↕</span>
               <div>
-                <strong>История пока пуста</strong>
-                <p>В демо-версии реальные операции не выполняются.</p>
+                <strong>Тестовая история пока пуста</strong>
+                <p>Операции отобразятся здесь после тестового пополнения или перевода.</p>
               </div>
             </div>
+            <div class="transaction-list" id="history-transactions"></div>
           </section>
 
           <section class="page" id="page-support">
@@ -158,7 +160,7 @@
             <article class="info-card support-card">
               <div class="support-icon">✳</div>
               <h2>Чат поддержки ещё не подключён</h2>
-              <p>Этот демонстрационный проект не отправляет сообщения на сервер. Подключите backend или укажите контакт поддержки, чтобы включить чат.</p>
+              <p>Чат поддержки не настроен. Для обращений подключите свой сервер или укажите официальный контакт.</p>
               <span class="coming-soon">ДОСТУПНО ПОСЛЕ ПОДКЛЮЧЕНИЯ СЕРВЕРА</span>
             </article>
           </section>
@@ -167,7 +169,7 @@
             <div class="page-heading">
               <p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p>
               <h1>Настройки</h1>
-              <p class="subheading">Параметры демонстрационного приложения.</p>
+              <p class="subheading">Настройки локального тестового аккаунта.</p>
             </div>
             <article class="settings-card">
               <div class="setting-row">
@@ -177,12 +179,12 @@
               </div>
               <div class="setting-row">
                 <span class="setting-icon">◉</span>
-                <div><strong>Режим приложения</strong><p>Демонстрационный</p></div>
-                <span class="setting-value">ДЕМО</span>
+                <div><strong>Среда</strong><p>Локальный sandbox API</p></div>
+                <span class="setting-value">TEST</span>
               </div>
               <div class="setting-row">
                 <span class="setting-icon">⌫</span>
-                <div><strong>Локальные данные</strong><p>Баланс сохранён в этом браузере</p></div>
+                <div><strong>Тестовый кошелёк</strong><p>Состояние сбрасывается при перезапуске API</p></div>
                 <button class="text-button danger-button" id="clear-data" type="button">Сбросить</button>
               </div>
             </article>
@@ -199,7 +201,7 @@
               <div>
                 <p class="eyebrow">ПОЛЬЗОВАТЕЛЬ</p>
                 <h2 id="profile-name">Гость</h2>
-                <p class="profile-id" id="profile-id">Демо-аккаунт</p>
+                <p class="profile-id" id="profile-id">Тестовый аккаунт</p>
               </div>
               <span class="profile-status"><span></span> Базовый режим</span>
             </article>
@@ -219,7 +221,7 @@
 
           <footer class="app-footer">
             <span>Fragmegent Wallet</span>
-            <span>Демо-интерфейс · Не является платёжным сервисом</span>
+              <span>Sandbox API · Только тестовые средства</span>
           </footer>
         </div>
       </main>
@@ -231,6 +233,28 @@
         <button class="mobile-nav-item" data-page="settings" type="button"><span>⚙</span>Настройки</button>
       </nav>
     </div>
+    <dialog class="verification-dialog" id="operation-dialog" aria-labelledby="operation-title">
+      <form class="verification-dialog-content operation-form" id="operation-form">
+        <div class="verification-dialog-header">
+          <div>
+            <p class="eyebrow">SANDBOX · TEST-USDT</p>
+            <h2 id="operation-title">Тестовая операция</h2>
+          </div>
+          <button class="icon-button dialog-close" id="close-operation" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <p class="operation-description" id="operation-description">Тестовые единицы не имеют денежной стоимости.</p>
+        <label class="operation-field" for="operation-amount">
+          Сумма
+          <input id="operation-amount" name="amount" type="number" min="0.01" max="10000" step="0.01" required />
+        </label>
+        <label class="operation-field" id="recipient-row" for="recipient-select" hidden>
+          Получатель
+          <select id="recipient-select" name="recipientId"></select>
+        </label>
+        <p class="camera-error operation-error" id="operation-error" role="status" aria-live="polite"></p>
+        <button class="action-button action-primary camera-start" id="operation-submit" type="submit">Подтвердить</button>
+      </form>
+    </dialog>
     <dialog class="verification-dialog" id="verification-dialog" aria-labelledby="verification-title">
       <div class="verification-dialog-content">
         <div class="verification-dialog-header">

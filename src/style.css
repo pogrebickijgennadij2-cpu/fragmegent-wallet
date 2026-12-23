@@ -435,3 +435,117 @@ h1, h2, .balance-amount, .balance-amount span, .balance-label,
     width: 100%;
   }
 }
+
+.transaction-list {
+  display: grid;
+  gap: 8px;
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #282828;
+  border-radius: 10px;
+  background: #000;
+}
+
+.transaction-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 1px solid #333;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.transaction-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.transaction-details strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-details small {
+  color: #fff;
+  font-size: 9px;
+}
+
+.transaction-amount {
+  flex: none;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#home-empty[hidden], #history-empty[hidden] {
+  display: none;
+}
+
+.operation-form {
+  align-items: stretch;
+  text-align: left;
+}
+
+.operation-form .verification-dialog-header {
+  margin-bottom: 10px;
+}
+
+.operation-description {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.operation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 13px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.operation-field input, .operation-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: #fff;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #000;
+  font: inherit;
+}
+
+.operation-field input:focus, .operation-field select:focus {
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
+
+.operation-error {
+  min-height: 0;
+  margin: 0;
+}
+
+.operation-error:not(:empty) {
+  margin: 4px 0 10px;
+}
+
+.operation-form .camera-start {
+  margin-top: 5px;
+}
