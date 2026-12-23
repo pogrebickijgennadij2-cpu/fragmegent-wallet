@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <meta
+      name="description"
+      content="Fragmegent Wallet — демонстрационный интерфейс цифрового кошелька."
+    />
+    <title>Fragmegent Wallet</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="#" data-page="home" aria-label="Fragmegent Wallet — главная">
+          <span class="brand-mark">F</span>
+          <span>fragmegent<span class="brand-muted">.wallet</span></span>
+        </a>
+
+        <button class="profile-link" data-page="profile" type="button">
+          <span class="avatar" id="sidebar-avatar">Г</span>
+          <span class="profile-link-copy">
+            <strong id="sidebar-name">Гость</strong>
+            <small id="sidebar-id">Демо-аккаунт</small>
+          </span>
+          <span class="profile-chevron" aria-hidden="true">›</span>
+        </button>
+
+        <p class="nav-caption">Меню</p>
+        <nav class="primary-nav">
+          <button class="nav-item active" data-page="home" type="button">
+            <span class="nav-symbol">⌂</span><span>Главная</span>
+          </button>
+          <button class="nav-item" data-page="history" type="button">
+            <span class="nav-symbol">↕</span><span>История</span>
+          </button>
+          <button class="nav-item" data-page="support" type="button">
+            <span class="nav-symbol">✳</span><span>Поддержка</span>
+          </button>
+          <button class="nav-item" data-page="settings" type="button">
+            <span class="nav-symbol">⚙</span><span>Настройки</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          Демонстрационный режим
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb">Кошелёк <span>/</span> <strong id="current-section">Главная</strong></div>
+          <div class="topbar-right">
+            <span class="demo-badge"><span></span> ДЕМО</span>
+            <span class="topbar-avatar" id="topbar-avatar">Г</span>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page active" id="page-home">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow" id="today-label">ВАШ КОШЕЛЁК</p>
+                <h1 id="welcome-title">Добро пожаловать!</h1>
+                <p class="subheading">Управляйте средствами в одном месте.</p>
+              </div>
+              <button class="icon-button" id="refresh-balance" type="button" aria-label="Обновить баланс">↻</button>
+            </div>
+
+            <div class="overview-grid">
+              <article class="balance-card">
+                <div class="balance-card-top">
+                  <span class="balance-label">Общий баланс</span>
+                  <span class="balance-currency"><span class="currency-dot">₮</span> USDT</span>
+                </div>
+                <p class="balance-amount" id="balance">0.00 <span>USDT</span></p>
+                <p class="balance-note"><span class="balance-indicator"></span> Данные хранятся только в этом браузере</p>
+                <div class="balance-decoration decoration-one"></div>
+                <div class="balance-decoration decoration-two"></div>
+              </article>
+
+              <article class="account-card">
+                <div class="account-card-header">
+                  <span class="account-icon">◈</span>
+                  <span class="account-tag">ОСНОВНОЙ</span>
+                </div>
+                <div>
+                  <p class="account-label">Мой аккаунт</p>
+                  <p class="account-name" id="account-name">Гость</p>
+                </div>
+                <div class="account-card-footer">
+                  <span>Fragmegent Wallet</span>
+                  <span class="account-dots">•••• &nbsp;••••</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="actions-row">
+              <button class="action-button action-primary" type="button" data-action="deposit">
+                <span>＋</span> Пополнить
+              </button>
+              <button class="action-button action-secondary" type="button" data-action="transfer">
+                <span>↗</span> Перевести
+              </button>
+              <span class="actions-hint">Операции доступны в демо-режиме только как интерфейс</span>
+            </div>
+
+            <section class="section-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">АКТИВНОСТЬ</p>
+                  <h2>Последние операции</h2>
+                </div>
+                <button class="text-button" type="button" data-page="history">Вся история <span>→</span></button>
+              </div>
+              <div class="empty-card">
+                <span class="empty-icon">↕</span>
+                <div>
+                  <strong>Пока нет операций</strong>
+                  <p>Когда появятся транзакции, они будут отображаться здесь.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="security-note">
+              <span class="security-icon">i</span>
+              <p><strong>Важно:</strong> это демонстрационный интерфейс. Он не подключён к платёжной системе и не хранит реальные средства.</p>
+            </div>
+          </section>
+
+          <section class="page" id="page-history">
+            <div class="page-heading">
+              <p class="eyebrow">АКТИВНОСТЬ</p>
+              <h1>История операций</h1>
+              <p class="subheading">Здесь будут отображаться ваши транзакции.</p>
+            </div>
+            <div class="empty-card large-empty">
+              <span class="empty-icon">↕</span>
+              <div>
+                <strong>История пока пуста</strong>
+                <p>В демо-версии реальные операции не выполняются.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" id="page-support">
+            <div class="page-heading">
+              <p class="eyebrow">ПОМОЩЬ</p>
+              <h1>Поддержка</h1>
+              <p class="subheading">Свяжитесь с командой, если у вас возник вопрос.</p>
+            </div>
+            <article class="info-card support-card">
+              <div class="support-icon">✳</div>
+              <h2>Чат поддержки ещё не подключён</h2>
+              <p>Этот демонстрационный проект не отправляет сообщения на сервер. Подключите backend или укажите контакт поддержки, чтобы включить чат.</p>
+              <span class="coming-soon">ДОСТУПНО ПОСЛЕ ПОДКЛЮЧЕНИЯ СЕРВЕРА</span>
+            </article>
+          </section>
+
+          <section class="page" id="page-settings">
+            <div class="page-heading">
+              <p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p>
+              <h1>Настройки</h1>
+              <p class="subheading">Параметры демонстрационного приложения.</p>
+            </div>
+            <article class="settings-card">
+              <div class="setting-row">
+                <span class="setting-icon">文</span>
+                <div><strong>Язык интерфейса</strong><p>Русский</p></div>
+                <span class="setting-value">RU</span>
+              </div>
+              <div class="setting-row">
+                <span class="setting-icon">◉</span>
+                <div><strong>Режим приложения</strong><p>Демонстрационный</p></div>
+                <span class="setting-value">ДЕМО</span>
+              </div>
+              <div class="setting-row">
+                <span class="setting-icon">⌫</span>
+                <div><strong>Локальные данные</strong><p>Баланс сохранён в этом браузере</p></div>
+                <button class="text-button danger-button" id="clear-data" type="button">Сбросить</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="page" id="page-profile">
+            <div class="page-heading">
+              <p class="eyebrow">АККАУНТ</p>
+              <h1>Профиль</h1>
+              <p class="subheading">Информация из Telegram, если приложение открыто внутри Telegram.</p>
+            </div>
+            <article class="info-card profile-card">
+              <span class="profile-avatar-large" id="profile-avatar">Г</span>
+              <div>
+                <p class="eyebrow">ПОЛЬЗОВАТЕЛЬ</p>
+                <h2 id="profile-name">Гость</h2>
+                <p class="profile-id" id="profile-id">Демо-аккаунт</p>
+              </div>
+              <span class="profile-status"><span></span> Базовый режим</span>
+            </article>
+            <div class="security-note">
+              <span class="security-icon">i</span>
+              <p>Проверка личности и платёжные операции не реализованы в этой демонстрационной версии.</p>
+            </div>
+          </section>
+
+          <footer class="app-footer">
+            <span>Fragmegent Wallet</span>
+            <span>Демо-интерфейс · Не является платёжным сервисом</span>
+          </footer>
+        </div>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Нижняя навигация">
+        <button class="mobile-nav-item active" data-page="home" type="button"><span>⌂</span>Главная</button>
+        <button class="mobile-nav-item" data-page="history" type="button"><span>↕</span>История</button>
+        <button class="mobile-nav-item" data-page="support" type="button"><span>✳</span>Поддержка</button>
+        <button class="mobile-nav-item" data-page="settings" type="button"><span>⚙</span>Настройки</button>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
