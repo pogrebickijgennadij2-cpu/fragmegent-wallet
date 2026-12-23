@@ -197,3 +197,241 @@ h1 { margin-bottom: 6px; color: #f4f5f8; font-size: clamp(25px, 3vw, 33px); font
   .balance-card { padding: 18px; }
   .actions-hint { font-size: 9px; }
 }
+
+:root {
+  color: #fff;
+  background: #000;
+  --bg: #000;
+  --surface: #000;
+  --surface-raised: #000;
+  --border: #282828;
+  --muted: #aaa;
+  --muted-light: #ccc;
+  --accent: #fff;
+  --accent-dark: #ddd;
+}
+
+body, .sidebar, .main-content, .topbar, .mobile-nav,
+.balance-card, .account-card, .empty-card, .info-card, .settings-card,
+.profile-link, .toast, .mobile-menu, .icon-button, .action-secondary,
+.account-card, .setting-icon {
+  color: #fff;
+  background: #000;
+}
+
+body * {
+  color: #fff;
+}
+
+.brand, .profile-link-copy strong, .nav-item:hover, .breadcrumb strong,
+h1, h2, .balance-amount, .balance-amount span, .balance-label,
+.account-label, .account-name, .account-card-footer, .balance-note,
+.empty-card strong, .section-heading h2, .support-card h2,
+.setting-row strong, .profile-card h2, .profile-id,
+.security-note p, .support-card p, .empty-card p {
+  color: #fff;
+}
+
+.brand-mark, .avatar, .topbar-avatar, .profile-avatar-large,
+.action-primary, .status-dot, .balance-indicator {
+  color: #000;
+  background: #fff;
+}
+
+.brand-mark, .avatar, .topbar-avatar, .profile-avatar-large,
+.action-primary {
+  color: #000;
+}
+
+.balance-card, .account-card, .account-tag {
+  border-color: #333;
+}
+
+.balance-card {
+  background: #000;
+}
+
+.account-card {
+  background: #000;
+}
+
+.decoration-one, .decoration-two {
+  border-color: #181818;
+}
+
+.demo-badge, .nav-item.active, .mobile-nav-item.active,
+.text-button, .icon-button:hover, .action-secondary span,
+.account-icon, .empty-icon, .support-icon, .setting-value,
+.profile-status, .profile-status span, .coming-soon {
+  color: #fff;
+}
+
+.demo-badge, .empty-icon, .support-icon, .profile-link,
+.nav-item.active {
+  border-color: #333;
+  background: #080808;
+}
+
+.security-note, .security-icon {
+  border-color: #333;
+  background: #050505;
+}
+
+.security-icon, .security-note strong, .camera-error {
+  color: #fff;
+}
+
+.danger-button { color: #fff; }
+.topbar-avatar.has-photo, .avatar.has-photo, .profile-avatar-large.has-photo { color: transparent; }
+
+.verification-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 700px;
+  margin-top: 14px;
+  padding: 20px;
+}
+
+.verification-card h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.verification-card p:not(.eyebrow) {
+  max-width: 430px;
+  margin: 0;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.verification-card .action-button {
+  flex: none;
+}
+
+.verification-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  padding: 0;
+  overflow: auto;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background: #000;
+}
+
+.verification-dialog::backdrop {
+  background: rgba(0, 0, 0, .82);
+}
+
+.verification-dialog-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px;
+  text-align: center;
+}
+
+.verification-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.verification-dialog-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+.dialog-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+}
+
+.camera-frame {
+  position: relative;
+  width: min(70vw, 260px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #444;
+  border-radius: 50%;
+  background: #080808;
+}
+
+.camera-frame video {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-frame.camera-active video {
+  display: block;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 44px;
+}
+
+.camera-placeholder[hidden] {
+  display: none;
+}
+
+.camera-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.camera-instructions {
+  margin: 19px 0 7px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.camera-disclaimer {
+  max-width: 330px;
+  margin: 0;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.camera-error {
+  min-height: 18px;
+  margin: 9px 0 0;
+  font-size: 11px;
+}
+
+.camera-start {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .verification-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .verification-card .action-button {
+    width: 100%;
+  }
+}

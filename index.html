@@ -203,9 +203,17 @@
               </div>
               <span class="profile-status"><span></span> Базовый режим</span>
             </article>
+            <article class="info-card verification-card">
+              <div>
+                <p class="eyebrow">ПОДТВЕРЖДЕНИЕ ЛИЧНОСТИ</p>
+                <h2>Проверка профиля</h2>
+                <p>Проверка документов ещё не подключена. Предпросмотр камеры не подтверждает личность.</p>
+              </div>
+              <button class="action-button action-primary" id="open-verification" type="button">Открыть камеру</button>
+            </article>
             <div class="security-note">
               <span class="security-icon">i</span>
-              <p>Проверка личности и платёжные операции не реализованы в этой демонстрационной версии.</p>
+              <p>Камера запускается только по вашему нажатию. Видео остаётся в браузере и не сохраняется и не отправляется.</p>
             </div>
           </section>
 
@@ -223,6 +231,26 @@
         <button class="mobile-nav-item" data-page="settings" type="button"><span>⚙</span>Настройки</button>
       </nav>
     </div>
+    <dialog class="verification-dialog" id="verification-dialog" aria-labelledby="verification-title">
+      <div class="verification-dialog-content">
+        <div class="verification-dialog-header">
+          <div>
+            <p class="eyebrow">ПОДТВЕРЖДЕНИЕ ПРОФИЛЯ</p>
+            <h2 id="verification-title">Проверка личности</h2>
+          </div>
+          <button class="icon-button dialog-close" id="close-verification" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div class="camera-frame" id="camera-frame">
+          <video id="verification-video" autoplay muted playsinline aria-label="Предпросмотр камеры"></video>
+          <div class="camera-placeholder" id="camera-placeholder" aria-hidden="true">◉</div>
+          <span class="camera-ring"></span>
+        </div>
+        <p class="camera-instructions">Покажите лицо и паспорт</p>
+        <p class="camera-disclaimer">Это только предпросмотр: личность не проверяется, видео не записывается и не отправляется.</p>
+        <p class="camera-error" id="camera-error" role="status" aria-live="polite"></p>
+        <button class="action-button action-primary camera-start" id="start-camera" type="button">Включить камеру</button>
+      </div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

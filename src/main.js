@@ -108,6 +108,69 @@ document.getElementById('clear-data').addEventListener('click', () => {
   showToast('Локальные данные сброшены.');
 });
 
+const verificationDialog = document.getElementById('verification-dialog');
+const verificationVideo = document.getElementById('verification-video');
+const cameraError = document.getElementById('camera-error');
+let verificationStream;
+
+function stopVerificationCamera() {
+  verificationStream?.getTracks().forEach(track => track.stop());
+  verificationStream = undefined;
+  verificationVideo.srcObject = null;
+  document.getElementById('camera-frame').classList.remove('camera-active');
+  document.getElementById('camera-placeholder').hidden = false;
+  document.getElementById('start-camera').textContent = 'Включить камеру';
+}
+
+document.getElementById('open-verification').addEventListener('click', () => {
+  cameraError.textContent = '';
+  verificationDialog.showModal();
+});
+
+document.getElementById('close-verification').addEventListener('click', () => {
+  verificationDialog.close();
+});
+
+verificationDialog.addEventListener('close', stopVerificationCamera);
+
+document.getElementById('start-camera').addEventListener('click', async event => {
+  const startButton = event.currentTarget;
+  cameraError.textContent = '';
+
+  if (verificationStream) {
+    stopVerificationCamera();
+    return;
+  }
+
+  if (!navigator.mediaDevices?.getUserMedia) {
+    cameraError.textContent = 'Камера недоступна. Откройте страницу по HTTPS в поддерживаемом браузере.';
+    return;
+  }
+
+  try {
+    verificationStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user' },
+      audio: false,
+    });
+    verificationVideo.srcObject = verificationStream;
+    await verificationVideo.play();
+    document.getElementById('camera-frame').classList.add('camera-active');
+    document.getElementById('camera-placeholder').hidden = true;
+    startButton.textContent = 'Выключить камеру';
+  } catch (error) {
+    stopVerificationCamera();
+    if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+      cameraError.textContent = 'Нет доступа к камере. Разрешите доступ в настройках браузера.';
+      return;
+    }
+    if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
+      cameraError.textContent = 'Камера не найдена на этом устройстве.';
+      return;
+    }
+    cameraError.textContent = `Не удалось открыть камеру: ${error.message}`;
+  }
+});
+
 renderProfile();
 renderBalance();
 document.getElementById('today-label').textContent =
